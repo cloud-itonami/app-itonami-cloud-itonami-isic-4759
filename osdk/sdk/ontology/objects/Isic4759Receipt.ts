@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RetailTransaction } from './RetailTransaction.js';
-import type { WarrantyRegistration } from './WarrantyRegistration.js';
-import type { VendorSupplyOrder } from './VendorSupplyOrder.js';
-import type { DefectDisputeConcern } from './DefectDisputeConcern.js';
+import type { Isic4759SchemeEntry } from './Isic4759SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MerchandiseItem {
+export namespace Isic4759Receipt {
   export type PropertyKeys =
-    | 'categoryCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDiscontinued'
-    | 'productName'
-    | 'skuCode'
-    | 'stockQuantity'
-    | 'unitPrice'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly concerns: DefectDisputeConcern.ObjectSet;
-    readonly supplyOrders: $SingleLinkAccessor<VendorSupplyOrder>;
-    readonly transactions: $SingleLinkAccessor<RetailTransaction>;
-    readonly warranties: WarrantyRegistration.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4759SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CategoryCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly categoryCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace MerchandiseItem {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,33 +70,39 @@ export namespace MerchandiseItem {
     /**
      *   property status: active
      *
-     *   display name: 'IsDiscontinued'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDiscontinued: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductName'
+     *   display name: 'ReceiptId'
      */
-    readonly productName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SkuCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly skuCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StockQuantity'
+     *   display name: 'RootCid'
      */
-    readonly stockQuantity: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitPrice'
+     *   display name: 'SchemeEntryId'
      */
-    readonly unitPrice: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,38 +115,44 @@ export namespace MerchandiseItem {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MerchandiseItem, MerchandiseItem.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4759Receipt, Isic4759Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MerchandiseItem.Props = keyof MerchandiseItem.Props,
-  > = $Osdk.Instance<MerchandiseItem, OPTIONS, K>;
+    K extends keyof Isic4759Receipt.Props = keyof Isic4759Receipt.Props,
+  > = $Osdk.Instance<Isic4759Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MerchandiseItem.Props = keyof MerchandiseItem.Props,
+    K extends keyof Isic4759Receipt.Props = keyof Isic4759Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MerchandiseItem extends $ObjectTypeDefinition {
+export interface Isic4759Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MerchandiseItem';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4759Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MerchandiseItem.ObjectSet;
-    props: MerchandiseItem.Props;
-    linksType: MerchandiseItem.Links;
-    strictProps: MerchandiseItem.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MerchandiseItem';
-    description: 'An individual household appliance, furniture piece, or lighting product tracked in store inventory.';
-    displayName: 'Merchandise Item';
+    objectSet: Isic4759Receipt.ObjectSet;
+    props: Isic4759Receipt.Props;
+    linksType: Isic4759Receipt.Links;
+    strictProps: Isic4759Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4759Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4759.';
+    displayName: 'ISIC-4759 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,27 +160,24 @@ export interface MerchandiseItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      concerns: $ObjectMetadata.Link<DefectDisputeConcern, true>;
-      supplyOrders: $ObjectMetadata.Link<VendorSupplyOrder, false>;
-      transactions: $ObjectMetadata.Link<RetailTransaction, false>;
-      warranties: $ObjectMetadata.Link<WarrantyRegistration, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4759SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CategoryCode'
+       *   display name: 'CanonicalTargetId'
        */
-      categoryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,12 +193,6 @@ export interface MerchandiseItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,33 +205,39 @@ export interface MerchandiseItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDiscontinued'
+       *   display name: 'OntologyVerificationState'
        */
-      isDiscontinued: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductName'
+       *   display name: 'ReceiptId'
        */
-      productName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SkuCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      skuCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StockQuantity'
+       *   display name: 'RootCid'
        */
-      stockQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitPrice'
+       *   display name: 'SchemeEntryId'
        */
-      unitPrice: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,22 +250,28 @@ export interface MerchandiseItem extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MerchandiseItem';
+    rid: 'ri.Isic4759Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MerchandiseItem = {
+export const Isic4759Receipt = {
   type: 'object',
-  apiName: 'MerchandiseItem',
+  apiName: 'Isic4759Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MerchandiseItem',
+    rid: 'ri.Isic4759Receipt',
   },
-} satisfies MerchandiseItem & { internalDoNotUseMetadata: { rid: string } } as MerchandiseItem;
+} satisfies Isic4759Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4759Receipt;
